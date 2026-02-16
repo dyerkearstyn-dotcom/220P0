@@ -11,30 +11,33 @@
 
 using namespace std;
 
+stack::stack(){
+    data_size=0;
+    capacity = 1;
+    _data = new string[capacity];
+}
 
 string stack::top() {
-    return _data[-1];
+    return _data[data_size-1];
 }
 
 void stack::push(const string &s){
-    int sizes= sizeof(_data)/sizeof(string);
-    if(sizes==data_size){
-        int temp = 2*data_size;
-        string* tempArr = new string[temp];
-        for(int i=0;i<=data_size;i++){
+    if(data_size==capacity){
+        int newcap = capacity*2;
+        string* tempArr=new string[newcap];
+        for (int i=0;i<data_size;i++){
             tempArr[i]=_data[i];
         }
+        capacity = newcap;
         delete[] _data;
-        *_data=*tempArr;
+        _data = tempArr;
     }
-    
+    _data[data_size]=s;
     data_size+=1;
-    _data[data_size-1]=s;
 }
 
 void stack::pop(){
-        _data->pop_back();
-        data_size -=1;
+    data_size-=1;
 }
 
 size_t stack::size(){

@@ -12,7 +12,7 @@
  * on an empty stack results in undefined behavior (possibly crashing your
  * program)!
  *
- * Author: Your Name
+ * Author: Kearstyn Dyer
  */
 
 #ifndef _STACK_H
@@ -28,19 +28,23 @@
  */
 
 class stack {
+  private:
+	std::string *_data; 
+  int data_size;
+  int capacity;
+
   public:
     std::string top(); // non-inline, implemented in stack-stage1.cpp
 
     // inline definitions, doing nothing at the moment
-    void push(const std::string &) { return; }
-    void pop() { return; }
-    size_t size() { return 0; }
-    bool is_empty() { return true; }
+    void push(const std::string &);
+    void pop();
+    size_t size();
+    bool is_empty();
 
-    stack() { ; }
+    stack();
 
-  private:
-	std::string _data[4];
+  
 };
 
 #endif

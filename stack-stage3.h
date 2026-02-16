@@ -12,20 +12,82 @@
  * on an empty stack results in undefined behavior (possibly crashing your
  * program)!
  *
- * Author: Your Name
+ * Author: Kearstyn Dyer
  */
 
 #ifndef _STACK_H
 #define _STACK_H
+#include <iostream>
 
-// To start stage 2, you probably want to copy all of your code from
-// stack-stage1.h and stack-stage1.cpp in place of this comment.
+template<typename T>
+class stack{
+    private:
+    T *_data; 
+    int data_size;
+    int capacity;
 
-/***
- * DO NOT put unscoped 'using namespace std;' in header files!
- * Instead use the std:: prefix where required in class definitions, as
- * demonstrated in the stack starter code for stage1.
- */
+    public:
+    stack(){
+        data_size=0;
+        capacity = 1;
+        _data = new T[capacity];
+    }
+    stack<T>& operator=(const stack<T>& other){
+        if(this != &other){
+            delete[] _data;
+            data_size = other.data_size;
+            capacity = other.capacity;
+            _data = new T[capacity];
+            for (int i=0;i<data_size;i++){
+                _data[i]=other._data[i];
+            }
+        }
+        return *this;
+        
+    }
+    stack(const stack<T>& other){
+        data_size=other.data_size;
+        capacity = other.capacity;
+        _data = new T[capacity];
+        for (int i=0;i<data_size;i++){
+            _data[i]=other._data[i];
+        }
+    }
+    ~stack(){
+        delete[] _data;
+    }
+
+    T top() {
+        return _data[data_size-1];
+    }
+
+    void push(const T &s){
+        if(data_size==capacity){
+            int newcap = capacity*2;
+            T* tempArr=new T[newcap];
+            for (int i=0;i<data_size;i++){
+                tempArr[i]=_data[i];
+            }
+            capacity = newcap;
+            delete[] _data;
+            _data = tempArr;
+        }
+        _data[data_size]=s;
+        data_size+=1;
+    }
+    void pop(){
+        data_size-=1;
+    }
+    size_t size(){
+        return data_size;
+    }
+    bool is_empty(){
+        if(data_size==0){
+            return true;
+        }
+        return false;
+    }
+};
 
 
 #endif
